@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Facu Casino™ - Conectando...</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            background-color: #2e003e;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .logo {
+            width: 200px;
+            height: auto;
+            margin-bottom: 30px;
+        }
+        .loader {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid gold;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .text {
+            font-size: 18px;
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <img src="https://i.imgur.com/ABIbw1f.png" alt="Facu Casino Logo" class="logo">
+    <div class="loader"></div>
+    <p class="text">Conectando con atención al cliente...</p>
+
+    <script>
+        const numbers = [
+            "5491132653145",
+            "5491125127839"
+        ];
+        const message = encodeURIComponent("¡Hola! Quiero más info sobre Facu Casino™ 🎰");
+        const randomIndex = Math.floor(Math.random() * numbers.length);
+        const selectedNumber = numbers[randomIndex];
+        const redirectURL = `https://wa.me/${selectedNumber}?text=${message}`;
+        setTimeout(() => {
+            window.location.href = redirectURL;
+        }, 3000); // 3 segundos de espera
+    </script>
+</body>
+</html>
